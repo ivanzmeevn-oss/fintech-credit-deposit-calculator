@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Финтех-калькулятор: кредит и вклад</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Учебный финтех-проект</p>
+      <h1>Кредитный и вкладный калькулятор</h1>
+      <p class="lead">Рассчитайте ежемесячный платёж по кредиту или доход по вкладу.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="Тип расчёта">
+        <button class="tab active" type="button" data-mode="credit" role="tab" aria-selected="true">Кредит</button>
+        <button class="tab" type="button" data-mode="deposit" role="tab" aria-selected="false">Вклад</button>
+      </div>
+
+      <form id="calcForm" novalidate>
+        <div class="field">
+          <label for="amount" id="amountLabel">Сумма кредита, ₽</label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="Например, 500000" autocomplete="off">
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="rate">Ставка, % годовых</label>
+            <input id="rate" name="rate" type="text" inputmode="decimal" placeholder="Например, 12" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="months">Срок, месяцев</label>
+            <input id="months" name="months" type="text" inputmode="numeric" placeholder="Например, 24" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field checkbox-field" id="capitalizationField" hidden>
+          <label>
+            <input id="capitalization" type="checkbox" checked>
+            Ежемесячная капитализация процентов
+          </label>
+        </div>
+
+        <button class="primary" type="submit">Рассчитать</button>
+      </form>
+
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <h2>Результат расчёта</h2>
+        <div class="result-grid">
+          <div class="result-item">
+            <span id="mainResultLabel">Ежемесячный платёж</span>
+            <strong id="mainResult">—</strong>
+          </div>
+          <div class="result-item">
+            <span id="totalLabel">Общая сумма выплат</span>
+            <strong id="totalResult">—</strong>
+          </div>
+          <div class="result-item">
+            <span id="extraLabel">Переплата</span>
+            <strong id="extraResult">—</strong>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>Учебный проект. Расчёты носят информационный характер и не являются финансовой рекомендацией.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

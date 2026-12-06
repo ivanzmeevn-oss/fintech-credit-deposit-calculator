@@ -1,0 +1,10 @@
+{
+  "name": "fintech-credit-deposit-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Кредитный и вкладный калькулятор для учебного финтех-проекта",
+  "scripts": {
+    "test": "node tests/calculator.test.js"
+  }
+}
